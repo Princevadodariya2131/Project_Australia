@@ -6,7 +6,7 @@
  * so they can never be mistaken for a live resort.
  */
 
-const fallbackWhatsAppNumber = "919876543210";
+const fallbackWhatsAppNumber = "919909400841";
 
 const rawWhatsAppNumber =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? fallbackWhatsAppNumber;
@@ -36,12 +36,12 @@ export const siteConfig = {
   location: "Alibaug, Maharashtra",
   country: "India",
   phone: {
-    display: "+91 98765 43210",
-    href: "tel:+919876543210",
+    display: "+91 99094 00841",
+    href: "tel:+919909400841",
   },
   whatsapp: {
     number: whatsappNumber,
-    display: "+91 98765 43210",
+    display: "+91 99094 00841",
     message: whatsappMessage,
     href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
   },
@@ -62,7 +62,7 @@ export const siteConfig = {
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
   ],
   demoNotice:
-    "AURELIA is a fictional resort brand created for a web design demonstration. The property, guest stories, photography, phone number, address, and email address are illustrative and do not describe an operating business.",
+    "AURELIA is a fictional resort brand created for a web design demonstration. The property, guest stories, photography, address, and email address are illustrative and do not describe an operating business. The WhatsApp and phone number above belong to the site owner, who runs this demonstration.",
 } as const;
 
 export const navLinks = [
