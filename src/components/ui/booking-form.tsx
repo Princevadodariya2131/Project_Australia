@@ -50,7 +50,7 @@ const fieldOrder: Array<keyof InquiryValues> = [
 
 type SuccessState = {
   reference: string;
-  delivery: "email" | "webhook" | "local";
+  delivery: "email" | "webhook" | "database" | "local";
   message: string;
 };
 
@@ -204,7 +204,9 @@ export function BookingForm() {
   const deliveryLabel =
     success?.delivery === "local"
       ? "Recorded in demo inbox"
-      : "Sent to reservations";
+      : success?.delivery === "database"
+        ? "Saved to reservations database"
+        : "Sent to reservations";
 
   if (status === "success" && success) {
     return (

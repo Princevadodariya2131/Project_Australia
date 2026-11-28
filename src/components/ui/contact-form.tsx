@@ -16,7 +16,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 type ContactResponse = {
   reference: string;
-  delivery: "email" | "webhook" | "local";
+  delivery: "email" | "webhook" | "database" | "local";
   message: string;
 };
 

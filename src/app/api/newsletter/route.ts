@@ -79,7 +79,9 @@ export async function POST(request: Request) {
         message:
           delivery.mode === "local"
             ? "You're on the demonstration list — stored locally. No marketing email will be sent."
-            : "You're on the list. Thank you for subscribing to Letters from AURELIA.",
+            : delivery.mode === "database"
+              ? "You're on the demonstration list — saved to the site database. No marketing email will be sent."
+              : "You're on the list. Thank you for subscribing to Letters from AURELIA.",
       },
       { status: 201 },
     );

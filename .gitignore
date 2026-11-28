@@ -43,3 +43,6 @@ next-env.d.ts
 
 # demo inquiry log (local development)
 /.data/
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/

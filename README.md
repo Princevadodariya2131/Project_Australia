@@ -77,7 +77,8 @@ Copy `.env.example` to `.env.local`. Values prefixed `NEXT_PUBLIC_` are exposed 
 
 1. **Webhook** — `INQUIRY_WEBHOOK_URL` receives the full JSON record plus `subject` and `text`. A non-2xx response is treated as a failure.
 2. **Email** — Resend sends a formatted message to `INQUIRY_EMAIL_TO` with `reply_to` set to the guest. A non-2xx response is treated as a failure.
-3. **Local demo inbox** — appends a JSON line to `.data/inquiries.jsonl`. This is real persistence on a local/self-hosted machine, but **serverless filesystems are ephemeral**, so it is not a production delivery method.
+3. **Cloudflare D1** — on the deployed Freebuff Sites Worker, records are written to the `inquiries` table, which is created on first use. The live demo uses this mode.
+4. **Local demo inbox** — appends a JSON line to `.data/inquiries.jsonl`. This is real persistence on a local/self-hosted machine, but **serverless filesystems are ephemeral**, so it is not a production delivery method.
 
 Every response reports the mode that actually succeeded. If a configured provider fails, the API returns `502` with an honest message and no false success.
 
@@ -193,6 +194,19 @@ Checks executed on **28 November 2026** against the local production/dev servers
 | Browser console | No runtime errors; only dev/HMR info. The Next.js LCP hint on the hero was addressed with eager loading. |
 
 **Not verified:** live Resend/webhook delivery (no credentials were provided), Safari/Firefox on physical devices, screen-reader passes, Lighthouse/Core Web Vitals field scores, and real payment/booking integration (out of scope — this is an enquiry form, not a booking engine).
+
+## Live deployment (Freebuff Sites)
+
+- **Production:** https://aurelia-luxury-resort-amp-retreat-uu5ra0.freebuff.site
+- **Preview:** https://aurelia-luxury-resort-amp-retreat-uu5ra0-preview.freebuff.site
+- **Runtime:** Cloudflare Workers through OpenNext (`@opennextjs/cloudflare`), built into `freebuff-sites-build/`.
+- **Database:** D1 binding `DB`; enquiries are stored in the `inquiries` table as JSON payloads.
+
+Free hosting allowances: 10,000 requests/day and 100,000/month, 100,000 database writes/month, and 100 MB of D1 storage. Requests beyond the allowance are rejected until the period resets.
+
+The live deployment stores enquiries but sends no email notification. To enable email, add `RESEND_API_KEY` and `INQUIRY_EMAIL_TO` as Worker secrets and redeploy.
+
+When rebuilding on Windows, stop `next dev` first: its local-bindings bridge holds `freebuff-sites-build/assets` and makes the preparation step fail with `EBUSY`.
 
 ## Deploying to Vercel
 

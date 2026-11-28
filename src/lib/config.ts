@@ -25,10 +25,11 @@ export const siteConfig = {
     "AURELIA is a fictional luxury resort and retreat on the Konkan coast of India, imagined as an editorial hospitality experience. Discover suites, villas, and restorative experiences.",
   shortDescription:
     "A serene coastal estate of suites, private villas, and considered experiences.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
-    /\/$/,
-    "",
-  ),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.APP_ORIGIN ??
+    "https://aurelia-luxury-resort-amp-retreat-uu5ra0.freebuff.site"
+  ).replace(/\/$/, ""),
   locale: "en_IN",
   currency: "INR",
   founded: 2012,

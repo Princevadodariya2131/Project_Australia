@@ -14,7 +14,7 @@ import path from "node:path";
  */
 
 export type InquiryKind = "stay" | "contact" | "newsletter";
-export type DeliveryMode = "email" | "webhook" | "local";
+export type DeliveryMode = "email" | "webhook" | "database" | "local";
 
 export type StoredInquiry = {
   reference: string;
@@ -82,6 +82,60 @@ async function appendLocal(record: StoredInquiry): Promise<void> {
     `${JSON.stringify(record)}\n`,
     "utf8",
   );
+}
+
+type D1Statement = {
+  bind(...values: unknown[]): D1Statement;
+  run(): Promise<unknown>;
+};
+
+type D1DatabaseLike = {
+  prepare(query: string): D1Statement;
+};
+
+/**
+ * The D1 binding exists only on the deployed Worker. In `next dev` it is
+ * absent, so callers fall back to the local demo inbox.
+ */
+async function getD1(): Promise<D1DatabaseLike | null> {
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const context = await getCloudflareContext({ async: true });
+    const env = context.env as { DB?: D1DatabaseLike };
+    return env.DB ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function deliverDatabase(record: StoredInquiry): Promise<void> {
+  const db = await getD1();
+  if (!db) throw new Error("The D1 database binding is not available.");
+
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS inquiries (
+         id TEXT PRIMARY KEY,
+         reference TEXT NOT NULL UNIQUE,
+         kind TEXT NOT NULL,
+         received_at TEXT NOT NULL,
+         payload TEXT NOT NULL
+       )`,
+    )
+    .run();
+
+  await db
+    .prepare(
+      "INSERT INTO inquiries (id, reference, kind, received_at, payload) VALUES (?, ?, ?, ?, ?)",
+    )
+    .bind(
+      crypto.randomUUID(),
+      record.reference,
+      record.kind,
+      record.receivedAt,
+      JSON.stringify(record.payload),
+    )
+    .run();
 }
 
 async function deliverEmail(
@@ -174,6 +228,17 @@ export async function deliverInquiry(input: {
       await appendLocal(record).catch(() => undefined);
       throw error;
     }
+  }
+
+  try {
+    await deliverDatabase(record);
+    return {
+      mode: "database",
+      warning:
+        "No email provider is configured, so this enquiry was stored in the site database.",
+    };
+  } catch {
+    // No D1 binding (local development): use the demo file inbox instead.
   }
 
   await appendLocal(record);

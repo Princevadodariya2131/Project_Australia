@@ -13,6 +13,8 @@ const successMessages: Record<DeliveryMode, string> = {
     "Your message has been sent to our reservations team. We reply within one business day.",
   webhook:
     "Your message has reached our reservations team. We reply within one business day.",
+  database:
+    "Your message has been saved to the site database. This demonstration does not send email notifications.",
   local:
     "Your message has been saved to this demonstration's local inbox. No email has been sent — connect an email provider before using this form for real guests.",
 };
