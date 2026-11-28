@@ -65,7 +65,7 @@ Copy `.env.example` to `.env.local`. Values prefixed `NEXT_PUBLIC_` are exposed 
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical production URL used by metadata, sitemap, and robots. Defaults to `http://localhost:3000`. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Recommended | International number, **digits only**. The committed default `919876543210` is a placeholder and must be replaced. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | International number, **digits only**. Defaults to the owner's number `919909400841`. |
 | `RESEND_API_KEY` | For email delivery | Resend API key. Server-side only. |
 | `INQUIRY_EMAIL_TO` | For email delivery | Reservations inbox that receives enquiries. |
 | `INQUIRY_EMAIL_FROM` | For email delivery | Verified sender, e.g. `AURELIA Website <website@yourdomain.com>`. |
@@ -189,7 +189,7 @@ Checks executed on **28 November 2026** against the local production/dev servers
 | Gallery, browser | Filters work (Dining → 2 images), lightbox opens at `01 / 14`, arrow keys advance, Escape closes |
 | Responsive overflow | No horizontal overflow at 360, 390, 768, 1024, or 1440 px; nav switches to hamburger below 1024 px; suite grid moves 1 → 2 → 3 columns |
 | Nav geometry at 1024 px | No overlap between logo, links, and CTA |
-| WhatsApp link | Correct `https://wa.me/919876543210?text=...` URL, digits stripped from env value |
+| WhatsApp link | Correct `https://wa.me/919909400841?text=...` URL, digits stripped from env value |
 | SEO | Page title/description/canonical/OG image present; sitemap and robots served |
 | Browser console | No runtime errors; only dev/HMR info. The Next.js LCP hint on the hero was addressed with eager loading. |
 
